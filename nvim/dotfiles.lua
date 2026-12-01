@@ -241,6 +241,17 @@ if has_mason then
   end)
 end
 
+local has_blink, blink_config = pcall(require, 'blink.cmp.config')
+if has_blink then
+  local function accept(cmp)
+    if cmp.snippet_active() then return cmp.accept() end
+    return cmp.select_and_accept()
+  end
+
+  blink_config.keymap['<Tab>'] = { accept, 'snippet_forward', 'fallback' }
+  blink_config.keymap['<CR>'] = { accept, 'fallback' }
+end
+
 if vim.pack and not package.loaded.lazy then
   vim.g.have_nerd_font = true
   if pcall(require, 'mini.icons') then

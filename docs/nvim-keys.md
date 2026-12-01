@@ -57,6 +57,16 @@ These follow Zed's vim mode. Without a language server, `gd` is Vim's own.
 | `K` | Hover |
 | `g]` / `g[`, `]d` / `[d` | Next / previous diagnostic |
 
+## Autocomplete (insert mode)
+
+| Key | Action |
+| --- | --- |
+| `Tab`, `Enter`, `Ctrl-y` | Accept the highlighted item, the first one by default |
+| `Ctrl-n` / `Ctrl-p` | Next / previous item |
+| `Ctrl-e` | Close the menu |
+| `Ctrl-Space` | Open the menu, or show the item's docs |
+| `Tab` | Without a menu, jumps to the next snippet field |
+
 ## Git
 
 | Key | Action |

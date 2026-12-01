@@ -105,7 +105,15 @@ from the working directory outside a repository, with the folders faint and a
 `●` for unsaved changes. On the right it shows the size on disk, the encoding,
 and the line ending format. The tree, Telescope, and floating windows get no
 header. `<Space>yr` copies the relative path to the system clipboard, and
-`<Space>ya` the absolute one.
+`<Space>ya` the absolute one. `<Space>yy` copies the whole buffer.
+
+In the completion menu, `Tab` and `Enter` accept the highlighted item, which is
+the first one until you move, as in Zed and VS Code. Kickstart keeps blink.cmp's
+`default` preset, where only `Ctrl-y` accepts. With no menu open, `Tab` jumps
+to the next snippet field and `Enter` starts a new line. `nvim/dotfiles.lua`
+changes blink's config after kickstart has set it up. That works because blink
+builds its insert-mode keys on the next event-loop tick, after every
+`plugin/` file has loaded.
 
 Inline git blame shows on the cursor line after 300 ms, as Zed does: `author,
 time ago • summary` after the end of the line. Its color is 45% of the theme's

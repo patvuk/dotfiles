@@ -49,6 +49,13 @@ and plugin defaults are left out. `<Space>` is the leader key.
 | `g]` | Next diagnostic, with a float |
 | `g[` | Previous diagnostic, with a float |
 
+## Autocomplete (insert mode, blink.cmp)
+
+| Key | Action |
+| --- | --- |
+| `Tab` | Accept the highlighted item, the first one by default. Without a menu, jumps to the next snippet field |
+| `Enter` | Accept the highlighted item, the first one by default. Without a menu, a new line |
+
 ## Git
 
 | Key | Action |
