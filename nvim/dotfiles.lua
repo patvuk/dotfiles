@@ -147,6 +147,7 @@ end
 vim.keymap.set('n', '<leader>yr', function() copy_file_path(false) end, { desc = '[Y]ank [R]elative path' })
 vim.keymap.set('n', '<leader>ya', function() copy_file_path(true) end, { desc = '[Y]ank [A]bsolute path' })
 vim.keymap.set('n', '<leader>yy', '<cmd>%y+<CR>', { desc = '[Y]ank the whole buffer' })
+vim.keymap.set('n', '<leader>r', [[:%s/\<<C-r><C-w>\>//gI<Left><Left><Left>]], { desc = '[R]eplace the word under the cursor' })
 
 local watchers = {}
 local function unwatch(buf)
@@ -224,6 +225,8 @@ vim.api.nvim_create_autocmd('LspAttach', {
     map('g[', function() vim.diagnostic.jump { count = -1, float = true } end, 'Previous diagnostic')
   end,
 })
+vim.diagnostic.config { virtual_text = false, virtual_lines = true }
+
 vim.lsp.config('rust_analyzer', { cmd_env = { PATH = vim.fs.normalize '~/.cargo/bin' .. ':' .. vim.env.PATH } })
 for server, cmd in pairs { ty = 'ty', ruff = 'ruff', rust_analyzer = 'rust-analyzer', bashls = 'bash-language-server' } do
   if vim.fn.executable(cmd) == 1 then vim.lsp.enable(server) end

@@ -11,6 +11,7 @@ and plugin defaults are left out. `<Space>` is the leader key.
 | `gh` | normal | Find files (Telescope) |
 | `g/` | normal | Live grep the project (Telescope) |
 | `g/` | visual | Grep the project for the selection (Telescope) |
+| `<Space>r` | normal | Replace the word under the cursor in the whole file: type the new text, then Enter |
 | `Ctrl-o` | normal | Back to the previous file in the jump list, skipping jumps inside the same file |
 | `Ctrl-p` | normal | Forward to the next file in the jump list |
 

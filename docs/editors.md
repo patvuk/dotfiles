@@ -22,8 +22,10 @@ On Omarchy, that directory holds Omarchy's LazyVim. The debloat `nvim` group
 have not changed it, and keeps it when you have. See
 [omarchy.md](omarchy.md#running-it-again).
 
-Every run copies `nvim/dotfiles.lua` to `~/.config/nvim/plugin/dotfiles.lua`,
-which loads after `init.lua`. It mirrors the Vim settings above: relative line
+Every run links `~/.config/nvim/plugin/dotfiles.lua` to `nvim/dotfiles.lua`
+in the repository, so an edit there applies on the next nvim start. Moving
+the repository breaks the link until `setup.sh` runs again. The file loads
+after `init.lua`. It mirrors the Vim settings above: relative line
 numbers, 4-column tabs, `scrolloff=5`, and `gn`/`gp` to change buffers. `gh`
 opens Telescope file search where Telescope exists, so LazyVim does not get it.
 `g/` searches the whole project for text with Telescope's live grep (ripgrep),
@@ -48,7 +50,10 @@ The LSP keys follow Zed's vim mode: `gd` definition, `gD` declaration, `gy`
 type definition, `gI` implementation, `gA` references, `g.` code actions,
 `gs`/`gS` file and project symbols, `cd` rename, `g]`/`g[` diagnostics, and `K`
 hover. They exist only in buffers with a language server, so `gd` elsewhere is
-Vim's own. Python uses `ty` and `ruff`, as in Zed. Each one starts if it is on
+Vim's own. Errors and warnings show in full on lines under the code
+(`virtual_lines`), not cut off at the end of the line (`virtual_text`). The
+main monitor is vertical, so the window is narrow and has room for the extra
+lines. Python uses `ty` and `ruff`, as in Zed. Each one starts if it is on
 `PATH`. ruff's hover is off, because ty already answers it. Inlay hints are on
 for every server that has them, as in Zed: ty adds variable types
 (`Self@from_crawler`) and argument names (`users=`) inline, and rust-analyzer

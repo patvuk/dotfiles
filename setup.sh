@@ -404,7 +404,7 @@ setup_neovim() {
     fi
     mkdir -p "$HOME/.config/nvim/plugin"
     backup_existing "$HOME/.config/nvim/plugin/dotfiles.lua" "$DOTFILES_DIR/nvim/dotfiles.lua"
-    cp "$DOTFILES_DIR/nvim/dotfiles.lua" "$HOME/.config/nvim/plugin/dotfiles.lua"
+    ln -sf "$DOTFILES_DIR/nvim/dotfiles.lua" "$HOME/.config/nvim/plugin/dotfiles.lua"
 }
 
 use_zsh() {
