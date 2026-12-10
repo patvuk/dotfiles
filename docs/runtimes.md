@@ -35,7 +35,7 @@ Anything added after it is kept, and the old file is backed up.
 
 `update` is an alias for `topgrade`. `topgrade/topgrade.toml`:
 
-- `assume_yes` and `no_retry`: no prompts, so it can run unattended.
+- `assume_yes` and `ask_retry = false`: no prompts, so it can run unattended.
 - The built-in `mise` step is disabled. It runs `mise self-update` first,
   which fails when a package manager installed mise ("mise is installed via a
   package manager, cannot update"). The step then stops before it upgrades
