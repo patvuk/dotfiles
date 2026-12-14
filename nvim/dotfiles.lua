@@ -310,8 +310,16 @@ if vim.pack and not package.loaded.lazy then
   vim.api.nvim_create_autocmd('QuitPre', {
     group = vim.api.nvim_create_augroup('dotfiles-tree-quit', { clear = true }),
     callback = function()
-      if vim.bo.filetype ~= 'neo-tree' then return end
       local others = vim.tbl_filter(function(w) return w ~= vim.api.nvim_get_current_win() end, vim.api.nvim_tabpage_list_wins(0))
+
+      if vim.bo.filetype ~= 'neo-tree' then
+        for _, w in ipairs(others) do
+          if vim.bo[vim.api.nvim_win_get_buf(w)].filetype ~= 'neo-tree' then return end
+        end
+        for _, w in ipairs(others) do vim.api.nvim_win_close(w, true) end
+        return
+      end
+
       for _, w in ipairs(others) do
         local b = vim.api.nvim_win_get_buf(w)
         local empty = vim.api.nvim_buf_get_name(b) == '' and not vim.bo[b].modified and vim.api.nvim_buf_line_count(b) == 1

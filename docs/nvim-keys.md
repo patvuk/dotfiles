@@ -40,6 +40,7 @@ The keys that `nvim/dotfiles.lua` adds or changes. `<Space>` is the leader key.
 | `Y` / `gy` | Copy the relative / full path |
 | `/` | Filter the tree by name |
 | `:q` | Quits nvim when the only other window is the empty start buffer |
+| `:q!` | In the last file window, closes the tree too and quits nvim |
 
 ## Code (with a language server)
 

@@ -89,9 +89,11 @@ tabs cannot share a window. `Shift+Enter` (or `t`) in the tree opens a file in
 a new tab. Shift+Enter needs a terminal that reports it apart from Enter.
 `<Space>tw` saves the files in the current tab only. `<Space>tq` closes the tab
 and discards its unsaved changes. In the last tab it quits, but still asks
-about unsaved files in other buffers. Plain `:q!` does not close a tab cleanly,
-because Neo-tree refuses to close a tree beside a modified file, and
-`:tabclose!` keeps the changes in memory. `Tab` reveals the current file in the
+about unsaved files in other buffers. Quitting the last file window in a tab
+closes the tree first, so `:q!` there quits nvim (or closes the tab) in one go.
+Without that, the file window closes but its changes stay in a hidden buffer,
+and Neo-tree reopens the file beside the tree instead of quitting.
+`:tabclose!` also keeps the changes in memory. `Tab` reveals the current file in the
 tree, as Zed's `RevealInProjectPanel` does, and `Tab` in the tree goes back. In
 the tree, `Enter` opens a file, and the keys follow the Zed project panel
 keymap: `a` new file, `A` new directory, `r` rename, `d` delete, `x` cut, `c`
