@@ -352,6 +352,7 @@ if vim.pack and not package.loaded.lazy then
   local function apply(mode)
     if mode == current then return end
     current = mode
+    vim.cmd 'highlight clear'
     vim.o.background = mode
     vim.cmd.colorscheme(themes[mode])
   end

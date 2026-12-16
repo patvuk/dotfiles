@@ -132,7 +132,10 @@ The theme is Kanagawa Wave in dark mode and Dayfox in light mode. On a local
 Mac, auto-dark-mode.nvim follows the system appearance, including the Auto
 setting that changes at sunrise and sunset. The first check runs before the
 first screen draws, so kickstart's Tokyo Night never shows. Elsewhere (Linux,
-SSH) the theme goes by the clock: light from 07:00 to 19:00. LazyVim keeps its
+SSH) the theme goes by the clock: light from 07:00 to 19:00. Each switch runs
+`:highlight clear` first. Setting `background` reloads the old theme and leaves
+`g:colors_name` unset, so Kanagawa skips its own clear, and Dayfox's colors for
+the tree, Telescope and which-key stayed behind in dark mode. LazyVim keeps its
 own theme.
 
 ## Helix
